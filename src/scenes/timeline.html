@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  .glow { position: absolute; width: 700px; height: 600px; left: -280px; top: -260px; background: radial-gradient(circle, rgba(47,107,255,.18), transparent 65%); }
+  .top { position: absolute; left: 48px; right: 48px; top: 30px; display: flex; align-items: baseline; gap: 16px; }
+  .top .n { color: var(--accent2); }
+  .top h2 { font: 600 24px var(--sans); letter-spacing: -.03em; }
+  .top .r { margin-left: auto; }
+  .list { position: absolute; left: 48px; right: 48px; top: 92px; }
+  .row { position: relative; display: grid; grid-template-columns: 196px 44px 400px 1fr; align-items: center; height: 88px; }
+  .date { font: 500 12.5px var(--mono); letter-spacing: .1em; color: var(--muted); }
+  .date b { display: block; color: var(--muted2); font-weight: 500; margin-top: 3px; font-size: 11.5px; }
+  .node { justify-self: center; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent2); position: relative; z-index: 2; }
+  .co { font: 600 21px var(--sans); letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; }
+  .role { margin-top: 5px; font: 400 15px var(--sans); color: var(--muted2); }
+  .desc { font: 400 15px/1.5 var(--sans); color: var(--muted); padding-left: 24px; border-left: 1px solid var(--line); }
+  .tag { font: 600 10.5px var(--mono); letter-spacing: .14em; padding: 4px 8px; border-radius: 6px; }
+  .now { color: var(--emerald); background: #42ddb21a; border: 1px solid #42ddb255; }
+  .proj { color: var(--violet); background: #9b7cff1a; border: 1px solid #9b7cff55; }
+  .rail { position: absolute; left: calc(48px + 196px + 21px); top: calc(92px + 44px); width: 2px; background: linear-gradient(var(--accent2), var(--violet) 60%, #b8cce838); transform-origin: top; z-index: 1; }
+  .sep { position: absolute; left: 48px; right: 48px; height: 1px; background: var(--line); }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="glow"></div>
+<div class="top"><span class="label n">trajetória</span><h2>Engenharia, produto e negócio na mesma linha.</h2><span class="label r">2022 → hoje</span></div>
+<div class="rail" id="rail" style="height:352px"></div>
+<div class="list" id="list"></div>
+<script>
+  const ROWS = [
+    { a: 'FEV/2026 — ATUAL', w: 'REMOTO · SP', co: 'Ujamaatech', tag: ['ATUAL', 'now'], role: 'Desenvolvedor Full Stack', d: 'ERP, portal do cliente e plataforma de cursos via WhatsApp, com agendas e workers.' },
+    { a: 'NOV/2024 — JUN/2026', w: 'HÍBRIDO · SP', co: 'B4', role: 'Dev de Produtos IA & Web Services', d: 'Primeira Bolsa de Ação Climática: IA e dados para diagnóstico, relatórios e automação.' },
+    { a: 'MAR/2026 — AGO/2026', w: 'REMOTO', co: 'Ratoeira Ads', tag: ['PROJETO', 'proj'], role: 'Gestor de Automações', d: 'Revenue Ops e plataforma de suporte com IA, RAG, MCP e WhatsApp.' },
+    { a: 'JUN/2025 — MAR/2026', w: 'REMOTO', co: 'Grupo SIFAT', role: 'Frontend Developer · IA & Produto', d: 'Assistente de IA integrado ao ERP, do MVP à entrega funcional.' },
+    { a: 'NOV/2022 — MAI/2024', w: 'SÃO PAULO', co: 'PRODETECH GROUP', role: 'Analista de Marketing → CMO', d: 'Liderança de projetos de tecnologia, sistemas web, automações e KPIs.' },
+  ];
+  const list = document.getElementById('list');
+  list.innerHTML = ROWS.map(r => `<div class="row"><div class="date">${r.a}<b>${r.w}</b></div><div class="node"></div><div><div class="co">${r.co}${r.tag ? `<span class="tag ${r.tag[1]}">${r.tag[0]}</span>` : ''}</div><div class="role">${r.role}</div></div><div class="desc">${r.d}</div></div>`).join('');
+  const rows = [...list.children], nodes = [...list.querySelectorAll('.node')], nowTag = list.querySelector('.now');
+  const rail = document.getElementById('rail');
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const ease = x => 1 - Math.pow(1 - x, 3);
+
+  window.render = t => {
+    const out = t > 9.3 ? 1 - clamp((t - 9.3) / .6) : 1;
+    rail.style.transform = `scaleY(${ease(clamp((t - .2) / 1.6))})`;
+    rail.style.opacity = out;
+    rows.forEach((r, i) => {
+      const k = ease(clamp((t - .3 - i * .28) / .5));
+      r.style.opacity = k * out;
+      r.style.transform = `translateX(${(1 - k) * 18}px)`;
+    });
+    const p = (t % 2) / 2;
+    nodes[0].style.background = 'var(--emerald)';
+    nodes[0].style.borderColor = 'var(--emerald)';
+    nodes[0].style.boxShadow = `0 0 0 ${p * 10}px rgba(66,221,178,${.5 * (1 - p)})`;
+    nowTag.style.boxShadow = `0 0 ${6 + 6 * Math.sin(p * Math.PI)}px rgba(66,221,178,.35)`;
+  };
+  window.render(0);
+</script>
+</body>
+</html>

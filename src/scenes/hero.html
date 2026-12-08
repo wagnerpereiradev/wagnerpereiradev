@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  .glow1 { position: absolute; width: 640px; height: 640px; right: -150px; top: -190px; background: radial-gradient(circle, rgba(47,107,255,.30), transparent 62%); }
+  .glow2 { position: absolute; width: 540px; height: 540px; right: 260px; bottom: -360px; background: radial-gradient(circle, rgba(155,124,255,.15), transparent 65%); }
+  .left { position: absolute; left: 64px; top: 54px; width: 660px; }
+  .loc { display: flex; align-items: center; gap: 10px; }
+  .name { margin-top: 22px; font: 500 14px var(--mono); letter-spacing: .26em; color: var(--accent2); }
+  h1 { margin-top: 12px; font-weight: 600; font-size: 54px; line-height: 1.04; letter-spacing: -.045em; }
+  h1 .g { background: linear-gradient(90deg, #6f96ff, #a9bfff 55%, #e3eaff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .type { margin-top: 26px; font: 500 19px var(--mono); color: var(--muted2); height: 26px; display: flex; align-items: center; }
+  .type .p { color: var(--emerald); margin-right: 12px; }
+  .cursor { display: inline-block; width: 10px; height: 22px; background: var(--accent2); margin-left: 4px; }
+  .now { position: absolute; left: 64px; bottom: 38px; display: flex; gap: 10px; }
+  .now b { color: var(--fg); font-weight: 600; }
+  #graph { position: absolute; right: 34px; top: 20px; }
+  #graph text { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="left">
+  <div class="loc label"><span class="dot" id="dot1"></span>Ipiranga, São Paulo · 24 anos</div>
+  <div class="name">WAGNER PEREIRA</div>
+  <h1>AI Software Engineer<br><span class="g">&amp; Fullstack Developer</span></h1>
+  <div class="type"><span class="p">›</span><span id="txt"></span><span class="cursor" id="cur"></span></div>
+</div>
+
+<div class="now">
+  <span class="chip"><span class="dot" id="dot2"></span>agora · <b>Dev Fullstack @ Ujamaatech</b></span>
+  <span class="chip">IA · Produto · Automação</span>
+</div>
+
+<svg id="graph" width="440" height="380" viewBox="0 0 440 380"></svg>
+
+<script>
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('graph');
+  const el = (tag, attrs, parent = svg) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e);
+    return e;
+  };
+
+  const defs = el('defs', {});
+  defs.innerHTML = `
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38d8ff"/><stop offset=".5" stop-color="#2f6bff"/><stop offset="1" stop-color="#9b7cff"/>
+    </linearGradient>
+    <radialGradient id="core"><stop offset="0" stop-color="#16244a"/><stop offset="1" stop-color="#0a0e14"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>`;
+
+  const C = { x: 220, y: 190 };
+  const NODES = [['OpenAI', -90], ['MCP', -30], ['RAG', 30], ['Redis', 90], ['Supabase', 150], ['WhatsApp', 210]]
+    .map(([label, a], i) => {
+      const r = a * Math.PI / 180;
+      return { label, i, x: C.x + 170 * Math.cos(r), y: C.y + 140 * Math.sin(r) };
+    });
+
+  const orbit = el('ellipse', { cx: C.x, cy: C.y, rx: 170, ry: 140, fill: 'none', stroke: '#b8cce838', 'stroke-dasharray': '2 8' });
+  const orbit2 = el('ellipse', { cx: C.x, cy: C.y, rx: 100, ry: 82, fill: 'none', stroke: '#b8cce821', 'stroke-dasharray': '1 6' });
+
+  NODES.forEach(n => { n.edge = el('line', { x1: C.x, y1: C.y, x2: n.x, y2: n.y, stroke: '#b8cce82a', 'stroke-width': 1 }); });
+
+  const packets = NODES.map(n => ({
+    inGlow: el('circle', { r: 7, fill: '#38d8ff', opacity: 0, filter: 'url(#blur)' }),
+    inDot: el('circle', { r: 3.2, fill: '#38d8ff', opacity: 0 }),
+    outGlow: el('circle', { r: 7, fill: '#6f96ff', opacity: 0, filter: 'url(#blur)' }),
+    outDot: el('circle', { r: 3.2, fill: '#a9bfff', opacity: 0 }),
+  }));
+
+  const pulse = el('circle', { cx: C.x, cy: C.y, r: 48, fill: 'none', stroke: 'url(#ring)', 'stroke-width': 1.5, opacity: 0 });
+  el('circle', { cx: C.x, cy: C.y, r: 50, fill: 'url(#core)', stroke: 'url(#ring)', 'stroke-width': 1.6 });
+  el('text', { x: C.x, y: C.y - 6, 'text-anchor': 'middle', fill: '#94a0b2', 'font-size': 10.5, 'letter-spacing': '2' }).textContent = 'AI AGENT';
+  el('text', { x: C.x, y: C.y + 16, 'text-anchor': 'middle', fill: '#a9bfff', 'font-size': 16, 'font-weight': 500 }).textContent = 'run()';
+
+  NODES.forEach(n => {
+    const w = n.label.length * 7.6 + 30;
+    n.g = el('g', { transform: `translate(${n.x - w / 2},${n.y - 15})` });
+    n.box = el('rect', { width: w, height: 30, rx: 15, fill: '#0e141d', stroke: '#b8cce838' }, n.g);
+    el('circle', { cx: 14, cy: 15, r: 3, fill: ['#38d8ff', '#9b7cff', '#42ddb2', '#ff6b6b', '#42ddb2', '#42ddb2'][n.i] }, n.g);
+    el('text', { x: 23, y: 19.5, fill: '#bac4d2', 'font-size': 12, 'letter-spacing': '.5' }, n.g).textContent = n.label;
+  });
+
+  const PHRASES = ['agentes de IA que executam', 'RAG com contexto rastreável', 'automações com auditoria', 'produtos de ponta a ponta'];
+  const txt = document.getElementById('txt'), cur = document.getElementById('cur');
+  const dots = [document.getElementById('dot1'), document.getElementById('dot2')];
+
+  const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const LOOP = 12, PERIOD = 3;
+
+  window.render = t => {
+    // texto digitado: 4 frases × 3 s
+    const slot = Math.floor(t / PERIOD) % PHRASES.length, lt = t % PERIOD, p = PHRASES[slot];
+    let shown, typing = true;
+    if (lt < 1.3) shown = Math.floor(p.length * lt / 1.3);
+    else if (lt < 2.4) { shown = p.length; typing = false; }
+    else if (lt < 2.8) shown = Math.floor(p.length * (1 - (lt - 2.4) / .4));
+    else shown = 0;
+    txt.textContent = p.slice(0, shown);
+    cur.style.opacity = typing || (t % 1) < .5 ? 1 : 0;
+
+    // ponto "online"
+    const dp = (t % 2) / 2;
+    dots.forEach(d => d.style.boxShadow = `0 0 0 ${dp * 8}px rgba(66,221,178,${.45 * (1 - dp)})`);
+
+    // órbitas
+    orbit.setAttribute('stroke-dashoffset', -(t / LOOP) * 30);
+    orbit2.setAttribute('stroke-dashoffset', (t / LOOP) * 21);
+
+    // pulso do núcleo
+    const pp = (t % 2) / 2;
+    pulse.setAttribute('r', 50 + pp * 34);
+    pulse.setAttribute('opacity', (1 - pp) * .55);
+
+    // pacotes: entra (nó → agente) e sai (agente → nó), defasados por nó
+    NODES.forEach((n, i) => {
+      const pk = packets[i];
+      const ph = ((t + i * .5) % PERIOD) / PERIOD;
+      const travel = .3;
+      const put = (dot, glow, k, from, to) => {
+        const on = k >= 0 && k <= 1, e = ease(Math.min(Math.max(k, 0), 1));
+        const x = from.x + (to.x - from.x) * e, y = from.y + (to.y - from.y) * e;
+        const o = on ? Math.sin(Math.PI * Math.min(Math.max(k, 0), 1)) * .5 + .5 : 0;
+        dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('opacity', on ? 1 : 0);
+        glow.setAttribute('cx', x); glow.setAttribute('cy', y); glow.setAttribute('opacity', o * .8);
+      };
+      const kIn = ph / travel, kOut = (ph - .5) / travel;
+      put(pk.inDot, pk.inGlow, kIn, n, C);
+      put(pk.outDot, pk.outGlow, kOut, C, n);
+      const lit = kIn >= 0 && kIn <= 1 || kOut >= 0 && kOut <= 1;
+      n.edge.setAttribute('stroke', lit ? '#6f96ff66' : '#b8cce82a');
+      const arrive = kOut > 1 && kOut < 1.6 ? 1 - (kOut - 1) / .6 : 0;
+      n.box.setAttribute('stroke', arrive > 0 ? `rgba(111,150,255,${.35 + .65 * arrive})` : '#b8cce838');
+    });
+  };
+  window.render(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  html, body { background: transparent; }
+  .wrap { position: absolute; inset: 0; border: 1px solid var(--line2); border-radius: 24px; background: var(--surface); overflow: hidden; padding: 26px; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
+  .glow { position: absolute; width: 700px; height: 600px; left: 30%; top: -340px; background: radial-gradient(circle, rgba(47,107,255,.16), transparent 65%); }
+  .cat { position: relative; border: 1px solid var(--line); border-radius: 18px; background: var(--raised); padding: 20px 20px 18px; }
+  .cat h4 { display: flex; align-items: center; gap: 10px; font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg); }
+  .cat h4 i { width: 8px; height: 8px; border-radius: 2px; display: block; }
+  .cat .chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 7px; }
+  .cat .chips span { font: 500 15px var(--sans); color: var(--muted2); border: 1px solid var(--line2); border-radius: 9px; padding: 5px 10px; background: var(--surface); }
+  .cat .chips span.hi { color: var(--fg); border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"><div class="glow"></div></div>
+<script>
+  const CATS = [
+    ['IA & Orquestração', '#6f96ff', ['OpenAI Responses', 'Tool calling', 'MCP', 'RAG', 'Vector Search', 'Embeddings', 'Whisper', 'Realtime API', 'Prompt versioning'], 4],
+    ['Backend & Integrações', '#38d8ff', ['Node.js', 'NestJS', 'REST APIs', 'Webhooks', 'Workers', 'BullMQ', 'Redis', 'OAuth 2.0', 'n8n'], 2],
+    ['Frontend & Produto', '#9b7cff', ['TypeScript', 'React', 'Next.js', 'Vite', 'Tailwind CSS', 'UI/UX', 'Figma', 'Design systems'], 3],
+    ['Dados, Cloud & DevOps', '#42ddb2', ['PostgreSQL', 'Supabase', 'RLS', 'Realtime', 'Storage', 'MySQL', 'Docker', 'AWS', 'Google Cloud'], 2],
+    ['Meta & Conversacional', '#ffc861', ['WhatsApp Business', 'Cloud API', 'Graph API', 'Commerce Manager API', 'Botpress', 'HyperFlow', 'SMTP', 'Google Calendar'], 2],
+    ['Experiência adicional', '#94a0b2', ['Python', 'PHP', 'Java', 'Kotlin', 'Android TV', 'Electron', 'Tizen OS', 'Adobe CC'], 0],
+  ];
+  document.getElementById('wrap').insertAdjacentHTML('beforeend', CATS.map(([t, c, xs, hi]) =>
+    `<div class="cat" style="--c:${c}"><h4><i style="background:${c}"></i>${t}</h4><div class="chips">${xs.map((x, j) => `<span class="${j < hi ? 'hi' : ''}">${x}</span>`).join('')}</div></div>`).join(''));
+</script>
+</body>
+</html>

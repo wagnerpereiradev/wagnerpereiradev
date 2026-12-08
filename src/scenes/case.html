@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  html, body { background: transparent; }
+  .card { position: absolute; inset: 0; border: 1px solid var(--line2); border-radius: 24px; background: var(--surface); overflow: hidden; padding: 28px 30px; display: flex; flex-direction: column; }
+  .glow { position: absolute; width: 420px; height: 420px; right: -170px; top: -200px; border-radius: 50%; }
+  .bar { position: absolute; left: 30px; top: 0; width: 64px; height: 3px; border-radius: 0 0 3px 3px; }
+  .head { display: flex; align-items: center; gap: 12px; position: relative; }
+  .num { font: 600 13px var(--mono); }
+  .tag { margin-left: auto; font: 600 10.5px var(--mono); letter-spacing: .14em; padding: 4px 8px; border-radius: 6px; color: var(--emerald); background: #42ddb21a; border: 1px solid #42ddb255; }
+  h3 { margin-top: 22px; font: 600 27px/1.14 var(--sans); letter-spacing: -.035em; position: relative; }
+  p { margin-top: 14px; font: 400 16.5px/1.5 var(--sans); color: var(--muted2); position: relative; }
+  .stack { margin-top: auto; display: flex; flex-wrap: wrap; gap: 7px; position: relative; }
+  .stack span { font: 500 12px var(--mono); color: var(--muted2); border: 1px solid var(--line2); background: var(--raised); border-radius: 8px; padding: 5px 9px; }
+  .ico { position: absolute; right: 28px; bottom: 26px; opacity: .9; }
+</style>
+</head>
+<body>
+<div class="card" id="card"></div>
+<script>
+  const CASES = [
+    { c: '#6f96ff', l: 'Ratoeira Ads · IA de suporte', h: 'Suporte com IA, do contexto à auditoria.', p: 'Atendimento no WhatsApp com RAG, MCP e tools configuráveis, prompt versionado, tickets, handoff humano e centro de custos.', s: ['Next.js', 'NestJS', 'OpenAI', 'MCP', 'BullMQ', 'Supabase'] },
+    { c: '#38d8ff', l: 'Ratoeira Ads · Revenue Ops', h: 'Dados de vendas virando ação de recuperação.', p: 'Dashboard único para Guru, Hotmart e Kiwify, webhooks normalizados e recuperação de churn por e-mail e WhatsApp.', s: ['Node.js', 'Express', 'Webhooks', 'HyperFlow'] },
+    { c: '#42ddb2', l: 'Ujamaatech · Educação no WhatsApp', h: 'ERP, cursos e operação em um só ecossistema.', p: 'ERP, portal do cliente e jornadas educacionais no WhatsApp oficial, com Botpress, Google Calendar e workers assíncronos.', s: ['Next.js', 'NestJS', 'Botpress', 'n8n', 'Redis', 'Docker'], now: true },
+    { c: '#9b7cff', l: 'Produto autoral · Finanças com IA', h: 'Cubo: gestão financeira que conversa e executa.', p: 'Assistente com tools e voz em tempo real para entender transações, projeções e investimentos — e agir sobre eles.', s: ['Next.js', 'Supabase', 'Realtime API', 'Whisper', 'RAG'] },
+  ];
+  const i = +new URLSearchParams(location.search).get('i') || 0;
+  const k = CASES[i];
+  document.getElementById('card').innerHTML = `
+    <div class="glow" style="background:radial-gradient(circle, ${k.c}38, transparent 65%)"></div>
+    <div class="bar" style="background:${k.c}"></div>
+    <div class="head"><span class="num" style="color:${k.c}">0${i + 1}</span><span class="label">${k.l}</span>${k.now ? '<span class="tag">ATUAL</span>' : ''}</div>
+    <h3>${k.h}</h3>
+    <p>${k.p}</p>
+    <div class="stack">${k.s.map(x => `<span>${x}</span>`).join('')}</div>`;
+</script>
+</body>
+</html>

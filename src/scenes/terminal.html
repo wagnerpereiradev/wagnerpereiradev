@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { padding: 26px 30px; }
+  .glow { position: absolute; width: 700px; height: 500px; left: -200px; bottom: -300px; background: radial-gradient(circle, rgba(47,107,255,.20), transparent 65%); }
+  .win { position: relative; height: 100%; border: 1px solid var(--line2); border-radius: 18px; background: rgba(10,14,20,.92); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .bar { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid var(--line); background: rgba(17,24,36,.6); }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .bar .t { margin-left: 14px; font: 500 12.5px var(--mono); color: var(--muted); letter-spacing: .04em; }
+  .bar .r { margin-left: auto; }
+  pre { padding: 22px 28px; font: 400 17.5px/1.72 var(--mono); color: var(--muted2); white-space: pre; }
+  .pr .u { color: var(--emerald); } .pr .d { color: var(--accent2); } .pr .s { color: var(--muted); }
+  .k { color: #6f96ff; } .v { color: #f4f7fb; } .p { color: #94a0b2; } .key { color: #9b7cff; }
+  .str { color: #42ddb2; } .num { color: #38d8ff; } .c { color: #5d6878; font-style: italic; } .ty { color: #ffc861; }
+  .cursor { display: inline-block; width: 10px; height: 20px; background: var(--accent2); vertical-align: -3px; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="win">
+  <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+    <span class="t">wagner@sp — ~/perfil — zsh</span><span class="r chip">TypeScript</span></div>
+  <pre id="out"></pre>
+</div>
+<script>
+  const PROMPT = '<span class="pr"><span class="u">wagner@sp</span> <span class="d">~/perfil</span> <span class="s">%</span></span> ';
+  const CMD = 'cat sobre.ts';
+  // [classe, texto]
+  const CODE = [
+    ['c', '// sobre.ts · atualizado em dez/2026\n'],
+    ['k', 'const '], ['v', 'wagner'], ['p', ' = {\n'],
+    ['key', '  idade'], ['p', ': '], ['num', '24'], ['p', ',\n'],
+    ['key', '  base'], ['p', ': '], ['str', '"São Paulo, SP"'], ['p', ',\n'],
+    ['key', '  agora'], ['p', ': '], ['str', '"Dev Fullstack @ Ujamaatech"'], ['p', ',\n'],
+    ['key', '  cargo'], ['p', ': '], ['str', '"AI Software Engineer & Fullstack Developer"'], ['p', ',\n'],
+    ['key', '  foco'], ['p', ': ['], ['str', '"AI Agents"'], ['p', ', '], ['str', '"RAG"'], ['p', ', '], ['str', '"Automação"'], ['p', ', '], ['str', '"Fullstack"'], ['p', '],\n'],
+    ['key', '  stack'], ['p', ': ['], ['str', '"TypeScript"'], ['p', ', '], ['str', '"Next.js"'], ['p', ', '], ['str', '"NestJS"'], ['p', ', '], ['str', '"Supabase"'], ['p', '],\n'],
+    ['key', '  lema'], ['p', ': '], ['str', '"IA útil. Produto sólido. Execução de ponta a ponta."'], ['p', ',\n'],
+    ['p', '} '], ['k', 'satisfies '], ['ty', 'Dev'], ['p', ';\n'],
+  ];
+  const TOTAL = CODE.reduce((n, [, s]) => n + s.length, 0);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const out = document.getElementById('out');
+  const CUR = '<span class="cursor"></span>';
+
+  window.render = t => {
+    const blink = (t % 1) < .55;
+    let html = PROMPT;
+    if (t < .4) { out.innerHTML = html + (blink ? CUR : ''); return; }
+    const typed = Math.min(CMD.length, Math.floor((t - .4) / .07));
+    html += esc(CMD.slice(0, typed));
+    if (t < 1.6) { out.innerHTML = html + CUR; return; }
+    html += '\n';
+    let n = Math.min(TOTAL, Math.floor((t - 1.6) * 105));
+    for (const [cls, s] of CODE) {
+      if (n <= 0) break;
+      html += `<span class="${cls}">${esc(s.slice(0, n))}</span>`;
+      n -= s.length;
+    }
+    if ((t - 1.6) * 105 < TOTAL) { out.innerHTML = html + CUR; return; }
+    out.innerHTML = html + '\n' + PROMPT + (blink ? CUR : '');
+  };
+  window.render(0);
+</script>
+</body>
+</html>

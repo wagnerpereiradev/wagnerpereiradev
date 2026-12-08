@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  .glow { position: absolute; width: 760px; height: 600px; right: -260px; top: -280px; background: radial-gradient(circle, rgba(47,107,255,.20), transparent 65%); }
+  .top { position: absolute; left: 40px; right: 40px; top: 26px; display: flex; align-items: center; }
+  .top .n { color: var(--accent2); margin-right: 14px; }
+  .top .r { margin-left: auto; }
+  .panel { position: absolute; top: 70px; bottom: 30px; border: 1px solid var(--line2); border-radius: 20px; background: rgba(10,14,20,.92); overflow: hidden; }
+  .chat { left: 40px; width: 380px; display: flex; flex-direction: column; }
+  .trace { left: 444px; right: 40px; }
+  .head { height: 62px; display: flex; align-items: center; gap: 12px; padding: 0 18px; border-bottom: 1px solid var(--line); background: rgba(17,24,36,.55); }
+  .av { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #2a3a5a, #172033); display: grid; place-items: center; font: 600 14px var(--sans); color: var(--muted2); }
+  .who b { display: block; font: 600 15px var(--sans); }
+  .who span { font: 500 11.5px var(--mono); color: var(--emerald); letter-spacing: .06em; }
+  .msgs { flex: 1; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px; background-image: radial-gradient(#b8cce80c 1px, transparent 1px); background-size: 16px 16px; }
+  .b { max-width: 290px; padding: 11px 14px 8px; border-radius: 16px; font: 400 15px/1.45 var(--sans); }
+  .b small { display: block; text-align: right; font: 500 10.5px var(--mono); color: var(--muted); margin-top: 4px; }
+  .in { background: #161f2d; border: 1px solid var(--line); border-top-left-radius: 4px; align-self: flex-start; }
+  .outb { background: #13306a; border: 1px solid #2f6bff66; border-top-right-radius: 4px; align-self: flex-end; }
+  .link { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #0b1a3c; border: 1px solid #2f6bff44; font: 500 12px var(--mono); color: #a9bfff; }
+  .typing { align-self: flex-end; padding: 12px 16px; border-radius: 16px; background: #13306a99; border: 1px solid #2f6bff44; display: flex; gap: 5px; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: #a9bfff; display: block; }
+  .th { height: 62px; display: flex; align-items: center; gap: 14px; padding: 0 22px; border-bottom: 1px solid var(--line); background: rgba(17,24,36,.55); }
+  .th .fn { font: 500 16px var(--mono); color: var(--fg); }
+  .th .fn span { color: var(--muted); }
+  .status { font: 600 11.5px var(--mono); letter-spacing: .12em; padding: 5px 11px; border-radius: 999px; text-transform: uppercase; }
+  .run { color: var(--amber); background: #ffc8611a; border: 1px solid #ffc86155; }
+  .ok { color: var(--emerald); background: #42ddb21a; border: 1px solid #42ddb255; }
+  .elapsed { margin-left: auto; font: 500 14px var(--mono); color: var(--muted2); }
+  .steps { padding: 12px 22px; }
+  .step { display: grid; grid-template-columns: 26px 118px 1fr 70px; align-items: center; height: 51px; border-bottom: 1px dashed var(--line); font: 400 14.5px var(--mono); color: var(--muted2); }
+  .step:last-child { border-bottom: 0; }
+  .step .ic { width: 16px; height: 16px; }
+  .kind { justify-self: start; font: 600 10.5px var(--mono); letter-spacing: .12em; padding: 4px 8px; border-radius: 6px; border: 1px solid; }
+  .step .ms { text-align: right; color: var(--muted); font-size: 13px; }
+  .step em { font-style: normal; color: var(--fg); }
+  .step .a { color: var(--muted); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; display: flex; align-items: center; gap: 22px; padding: 0 22px; border-top: 1px solid var(--line); background: rgba(17,24,36,.55); font: 500 12.5px var(--mono); color: var(--muted); letter-spacing: .04em; }
+  .foot b { color: var(--fg); font-weight: 500; }
+  .foot .chk { color: var(--emerald); }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="glow"></div>
+<div class="top"><span class="label n">◆ anatomia de um agente em produção</span><span class="label r">simulação ilustrativa</span></div>
+
+<div class="panel chat">
+  <div class="head"><div class="av">C</div><div class="who"><b>Cliente</b><span>● WHATSAPP · ONLINE</span></div></div>
+  <div class="msgs" id="msgs"></div>
+</div>
+
+<div class="panel trace">
+  <div class="th"><span class="fn">agent.run<span>(</span>"suporte"<span>)</span></span><span class="status run" id="st">executando</span><span class="elapsed" id="el">0 ms</span></div>
+  <div class="steps" id="steps"></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+  const C = { webhook: '#38d8ff', contexto: '#9b7cff', tool: '#6f96ff', guardrail: '#ffc861', resposta: '#42ddb2' };
+  const STEPS = [
+    { k: 'webhook', d: 'mensagem recebida <span class="a">→</span> fila <em>support:inbound</em>', ms: 12, t0: 1.0, t1: 1.4 },
+    { k: 'contexto', d: 'memória da conversa + <em>RAG</em> <span class="a">(3 trechos)</span>', ms: 142, t0: 1.5, t1: 2.3 },
+    { k: 'tool', d: '<em>crm.buscar_cliente</em>({ telefone })', ms: 88, t0: 2.4, t1: 3.0 },
+    { k: 'tool', d: '<em>pagamentos.status</em>({ pedido: <span style="color:#42ddb2">"A93F"</span> })', ms: 204, t0: 3.1, t1: 3.9 },
+    { k: 'guardrail', d: 'política de cobrança <span class="a">→</span> <em>aprovada</em>', ms: 9, t0: 4.0, t1: 4.3 },
+    { k: 'resposta', d: 'enviada no WhatsApp <span class="a">· handoff:</span> <em>não</em>', ms: 640, t0: 4.4, t1: 5.3 },
+  ];
+  const END = 5.3, FADE = 11.4;
+  const spin = a => `<svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#b8cce838" stroke-width="2"/><path d="M8 2a6 6 0 0 1 6 6" fill="none" stroke="#ffc861" stroke-width="2" stroke-linecap="round" transform="rotate(${a} 8 8)"/></svg>`;
+  const check = `<svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#42ddb222" stroke="#42ddb2" stroke-width="1.2"/><path d="M4.8 8.2l2.1 2.1 4.3-4.6" fill="none" stroke="#42ddb2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const $ = id => document.getElementById(id);
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const appear = (t, at, dur = .3) => { const k = clamp((t - at) / dur); return `opacity:${k};transform:translateY(${(1 - k) * 8}px)`; };
+
+  window.render = t => {
+    const fade = t > FADE ? 1 - clamp((t - FADE) / .5) : 1;
+    document.querySelectorAll('.msgs,.steps,.foot').forEach(e => e.style.opacity = fade);
+
+    // chat
+    let m = '';
+    if (t >= .4) m += `<div class="b in" style="${appear(t, .4)}">Oi! Meu pagamento falhou. Consegue ver o que aconteceu?<small>14:02</small></div>`;
+    if (t >= 1.0 && t < END) {
+      const dots = [0, 1, 2].map(i => `<i style="opacity:${.35 + .65 * Math.max(0, Math.sin((t * 6) - i * .9))}"></i>`).join('');
+      m += `<div class="typing" style="${appear(t, 1.0)}">${dots}</div>`;
+    }
+    if (t >= END) m += `<div class="b outb" style="${appear(t, END)}">Encontrei! O banco recusou o cartão por limite. Gerei um novo link de pagamento pra você:${t >= END + .4 ? `<div class="link" style="${appear(t, END + .4)}">↗ novo link · expira em 24h</div>` : ''}<small>14:02 ✓✓</small></div>`;
+    $('msgs').innerHTML = m;
+
+    // trace
+    let s = '', ms = 0;
+    for (const st of STEPS) {
+      if (t < st.t0) break;
+      const done = t >= st.t1;
+      const k = done ? 1 : clamp((t - st.t0) / (st.t1 - st.t0));
+      ms += Math.round(st.ms * k);
+      s += `<div class="step" style="${appear(t, st.t0, .25)}">${done ? check : spin((t * 540) % 360)}<span class="kind" style="color:${C[st.k]};border-color:${C[st.k]}55;background:${C[st.k]}14">${st.k}</span><span>${st.d}</span><span class="ms">${done ? st.ms + ' ms' : '…'}</span></div>`;
+    }
+    $('steps').innerHTML = s;
+    $('el').textContent = `${ms.toLocaleString('pt-BR')} ms`;
+    const st = $('st');
+    if (t >= END && t < FADE + .5) { st.className = 'status ok'; st.textContent = 'concluído'; }
+    else { st.className = 'status run'; st.textContent = t < 1 || t >= FADE + .5 ? 'aguardando' : 'executando'; }
+    $('foot').innerHTML = t >= END + .6
+      ? `<span style="${appear(t, END + .6)}">run <b>8f21</b></span><span style="${appear(t, END + .75)}">tools <b>2</b></span><span style="${appear(t, END + .9)}">tokens <b>1,9k</b></span><span style="${appear(t, END + 1.05)}">custo <b>US$ 0,004</b></span><span style="${appear(t, END + 1.2)}">prompt <b>v12</b></span><span class="chk" style="margin-left:auto;${appear(t, END + 1.4)}">✓ auditado</span>`
+      : '';
+  };
+  window.render(0);
+</script>
+</body>
+</html>
