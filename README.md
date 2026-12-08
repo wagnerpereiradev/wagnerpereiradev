@@ -90,6 +90,6 @@ Experiência anterior em produto, design, e-commerce e mídia: Creative Circle (
 </a>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wagnerpereiradev/wagnerpereiradev/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/wagnerpereiradev/wagnerpereiradev/output/snake-light.svg" width="100%" alt="Cobrinha percorrendo o gráfico de contribuições">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wagnerpereiradev/wagnerpereiradev/refs/heads/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/wagnerpereiradev/wagnerpereiradev/refs/heads/output/snake-light.svg" width="100%" alt="Cobrinha percorrendo o gráfico de contribuições">
 </picture>
