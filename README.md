@@ -20,16 +20,18 @@ Desenvolvo <b>agentes de IA, automações e plataformas full stack</b> que conec
 Hoje sou <b>Dev Fullstack na Ujamaatech</b>, onde desenvolvo o ERP, o portal do cliente e a plataforma de cursos via WhatsApp.
 </p>
 
-<p align="center"><sub><i>Meu trabalho não termina quando o modelo responde. Ele começa quando a IA entende o contexto,<br>usa ferramentas, conversa com sistemas e produz uma ação que melhora a operação.</i></sub></p>
+<p align="center"><i>“Meu trabalho não termina quando o modelo responde. Ele começa quando a IA entende o contexto,<br>usa ferramentas, conversa com sistemas e produz uma ação que melhora a operação.”</i></p>
 
 <br>
 
 ## O que eu entrego
 
-- **Agentes que executam:** tool calling, MCP, memória e guardrails para consultar dados, acionar serviços e completar fluxos de negócio.
-- **Conhecimento recuperável:** pipelines de documentos, vídeos e transcrições com embeddings e busca semântica, com contexto rastreável.
-- **Operação automatizada:** webhooks, filas e workers conectando marketplaces, CRMs, e-mail e WhatsApp sem perder auditabilidade.
-- **Produto de ponta a ponta:** da descoberta e do UX à API, dados, cloud e observabilidade.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/feat-1-dark.svg"><img src="./assets/feat-1-light.svg" width="49%" alt="Agentes que executam: tool calling, MCP, memória e guardrails para completar fluxos de negócio."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/feat-2-dark.svg"><img src="./assets/feat-2-light.svg" width="49%" alt="Conhecimento recuperável: documentos, vídeos e transcrições com embeddings e contexto rastreável."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/feat-3-dark.svg"><img src="./assets/feat-3-light.svg" width="49%" alt="Operação automatizada: webhooks, filas e workers ligando CRMs, e-mail e WhatsApp, com auditoria."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/feat-4-dark.svg"><img src="./assets/feat-4-light.svg" width="49%" alt="Produto de ponta a ponta: da descoberta e do UX à API, dados, cloud e observabilidade."></picture>
+</p>
 
 <br>
 
