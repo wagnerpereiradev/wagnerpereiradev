@@ -1,13 +1,16 @@
-<div align="center">
+<a href="https://cv-latest.vercel.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
+    <img src="./assets/header-light.svg" width="100%" alt="Wagner Pereira, AI Software Engineer e Fullstack Developer em São Paulo. Agora: Dev Fullstack na Ujamaatech.">
+  </picture>
+</a>
 
-# Wagner Pereira
-
-**AI Software Engineer & Fullstack Developer**<br>
-Agentes de IA, automação e produtos full stack · São Paulo, SP
-
-[Portfólio](https://cv-latest.vercel.app) · [LinkedIn](https://www.linkedin.com/in/owrp/) · [E-mail](mailto:wagnerpereiradev@gmail.com) · [Currículo em PDF](https://cv-latest.vercel.app/Wagner-Pereira-CV.pdf)
-
-</div>
+<p align="center">
+  <a href="https://cv-latest.vercel.app">Portfólio</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/owrp/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:wagnerpereiradev@gmail.com">E-mail</a> &nbsp;·&nbsp;
+  <a href="https://cv-latest.vercel.app/Wagner-Pereira-CV.pdf">Currículo em PDF</a>
+</p>
 
 <br>
 
@@ -85,8 +88,6 @@ Experiência anterior em produto, design, e-commerce e mídia: Creative Circle (
 <br>
 
 ## Stack
-
-<img src="https://skillicons.dev/icons?i=ts,react,nextjs,nestjs,nodejs,redis,docker,supabase,postgres,tailwind,vite,figma,aws,gcp,python&perline=15" height="36" alt="TypeScript, React, Next.js, NestJS, Node.js, Redis, Docker, Supabase, PostgreSQL, Tailwind, Vite, Figma, AWS, Google Cloud, Python">
 
 - **IA & orquestração:** OpenAI Responses, tool calling, MCP, RAG, embeddings, vector search, Whisper, Realtime API
 - **Backend & integrações:** Node.js, NestJS, REST, webhooks, workers, BullMQ, Redis, OAuth 2.0, n8n
