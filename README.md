@@ -33,21 +33,14 @@ Hoje sou **Dev Fullstack na Ujamaatech**, onde desenvolvo o ERP, o portal do cli
 
 ## Cases selecionados
 
-**[Suporte com IA](https://cv-latest.vercel.app/#cases)** · Ratoeira Ads<br>
-Atendimento no WhatsApp com RAG, MCP e tools configuráveis, prompt versionado, tickets, handoff humano e centro de custos.<br>
-<sub>Next.js · NestJS · OpenAI · MCP · BullMQ · Supabase</sub>
-
-**[Revenue Ops](https://cv-latest.vercel.app/#cases)** · Ratoeira Ads<br>
-Dashboard único para Guru, Hotmart e Kiwify, webhooks normalizados e recuperação de churn por e-mail e WhatsApp.<br>
-<sub>Node.js · Express · Webhooks · HyperFlow</sub>
-
-**[Educação no WhatsApp](https://cv-latest.vercel.app/#cases)** · Ujamaatech<br>
-ERP, portal do cliente e jornadas educacionais no WhatsApp oficial, com Botpress, Google Calendar e workers assíncronos.<br>
-<sub>Next.js · NestJS · Botpress · n8n · Redis · Docker</sub>
-
-**[Cubo](https://cubo.orygae.tech/)** · Produto autoral<br>
-Gestão financeira com assistente de IA e voz em tempo real para entender transações, projeções e investimentos, e agir sobre eles.<br>
-<sub>Next.js · Supabase · Realtime API · Whisper · RAG</sub>
+<p align="center">
+  <a href="https://cv-latest.vercel.app/#cases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/case-1-dark.svg"><img src="./assets/case-1-light.svg" width="49%" alt="Ratoeira Ads, suporte com IA: atendimento no WhatsApp com RAG, MCP e tools, tickets, handoff humano e centro de custos."></picture></a>
+  <a href="https://cv-latest.vercel.app/#cases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/case-2-dark.svg"><img src="./assets/case-2-light.svg" width="49%" alt="Ratoeira Ads, Revenue Ops: Guru, Hotmart e Kiwify num só painel, com recuperação de churn por e-mail e WhatsApp."></picture></a>
+</p>
+<p align="center">
+  <a href="https://cv-latest.vercel.app/#cases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/case-3-dark.svg"><img src="./assets/case-3-light.svg" width="49%" alt="Ujamaatech, atual: ERP, portal do cliente e jornadas educacionais no WhatsApp oficial, com workers assíncronos."></picture></a>
+  <a href="https://cubo.orygae.tech/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/case-4-dark.svg"><img src="./assets/case-4-light.svg" width="49%" alt="Cubo, produto autoral: gestão financeira com assistente de IA e voz em tempo real."></picture></a>
+</p>
 
 <br>
 
@@ -108,11 +101,9 @@ Experiência anterior em produto, design, e-commerce e mídia: Creative Circle (
 
 <br>
 
-<div align="center">
-
-**Aberto a desafios em IA, automação e full stack.**<br>
-IA útil · Produto sólido · Execução de ponta a ponta
-
-[Vamos conversar](mailto:wagnerpereiradev@gmail.com)
-
-</div>
+<a href="mailto:wagnerpereiradev@gmail.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
+    <img src="./assets/footer-light.svg" width="100%" alt="Vamos construir algo que realmente opere? IA útil, produto sólido, execução de ponta a ponta. Vamos conversar.">
+  </picture>
+</a>
