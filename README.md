@@ -1,55 +1,40 @@
-<a href="https://cv-latest.vercel.app">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <img src="./assets/hero-light.svg" width="100%" alt="Wagner Pereira, AI Software Engineer e Fullstack Developer em São Paulo. Agora: Dev Fullstack na Ujamaatech.">
-  </picture>
-</a>
+<div align="center">
+
+<a href="https://cv-latest.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img src="./assets/hero-light.svg" width="100%" alt="Wagner Pereira. AI Software Engineer e Fullstack Developer em São Paulo. Agora: Dev Fullstack na Ujamaa Tech."></picture></a>
+
+
+<p><a href="https://cv-latest.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-portfolio-dark.svg"><img src="./assets/btn-portfolio-light.svg" height="46" alt="Portfólio"></picture></a>&nbsp;<a href="https://www.linkedin.com/in/owrp/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg"><img src="./assets/btn-linkedin-light.svg" height="46" alt="LinkedIn"></picture></a>&nbsp;<a href="mailto:wagnerpereiradev@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg"><img src="./assets/btn-email-light.svg" height="46" alt="E-mail"></picture></a>&nbsp;<a href="https://cv-latest.vercel.app/Wagner-Pereira-CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-cv-dark.svg"><img src="./assets/btn-cv-light.svg" height="46" alt="Currículo"></picture></a></p>
+
+</div>
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg"><img src="./assets/about-light.svg" width="100%" alt="Quem eu sou. Tenho 24 anos, sou de São Paulo e construo produtos digitais desde 2022. Agora: Dev Fullstack na Ujamaa Tech desde fev/2026. Foco: agentes de IA, automação e full stack."></picture>
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/caps-dark.svg"><img src="./assets/caps-light.svg" width="100%" alt="O que eu entrego: agentes que executam, conhecimento recuperável, operação automatizada e produto de ponta a ponta."></picture>
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects-title-dark.svg"><img src="./assets/projects-title-light.svg" width="100%" alt="Projetos em destaque."></picture>
 
 <p align="center">
-  <a href="https://cv-latest.vercel.app"><b>Portfólio</b></a> &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/owrp/"><b>LinkedIn</b></a> &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="mailto:wagnerpereiradev@gmail.com"><b>E-mail</b></a> &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://cv-latest.vercel.app/Wagner-Pereira-CV.pdf"><b>Currículo</b></a>
+<a href="https://cv-latest.vercel.app/#cases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg"><img src="./assets/project-1-light.svg" width="49%" alt="Ratoeira Ads, suporte com IA: WhatsApp com RAG, MCP e tools, tickets e handoff humano."></picture></a>
+<a href="https://cv-latest.vercel.app/#cases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-2-dark.svg"><img src="./assets/project-2-light.svg" width="49%" alt="Ratoeira Ads, Revenue Ops: Guru, Hotmart e Kiwify num painel, com churn recuperado no WhatsApp."></picture></a>
+</p>
+<p align="center">
+<a href="https://cv-latest.vercel.app/#cases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-3-dark.svg"><img src="./assets/project-3-light.svg" width="49%" alt="Ujamaa Tech, atual: ERP, portal do cliente e jornadas educacionais no WhatsApp oficial."></picture></a>
+<a href="https://cubo.orygae.tech/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-4-dark.svg"><img src="./assets/project-4-light.svg" width="49%" alt="Cubo, produto autoral: finanças com assistente de IA e voz em tempo real."></picture></a>
 </p>
 
 <br>
 
-<p align="center">
-Tenho 24 anos, sou de São Paulo e construo produtos digitais desde 2022.<br>
-Desenvolvo <b>agentes de IA, automações e plataformas full stack</b> que conectam modelos, dados e operações reais.<br>
-Hoje sou <b>Dev Fullstack na Ujamaatech</b>, onde desenvolvo o ERP, o portal do cliente e a plataforma de cursos via WhatsApp.
-</p>
-
-<p align="center"><i>“Meu trabalho não termina quando o modelo responde. Ele começa quando a IA entende o contexto,<br>usa ferramentas, conversa com sistemas e produz uma ação que melhora a operação.”</i></p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg"><img src="./assets/stack-light.svg" width="100%" alt="Stack. IA: OpenAI, tool calling, MCP, RAG, embeddings, Whisper, Realtime API. Backend: Node.js, NestJS, BullMQ, Redis, webhooks, OAuth 2.0, n8n. Frontend: TypeScript, React, Next.js, Tailwind, Vite, Figma. Dados e cloud: PostgreSQL, Supabase, MySQL, Docker, AWS, Google Cloud. Conversacional: WhatsApp Cloud API, Graph API, Botpress, HyperFlow."></picture>
 
 <br>
 
-## O que eu entrego
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/journey-dark.svg"><img src="./assets/journey-light.svg" width="100%" alt="Trajetória: Ujamaa Tech, Desenvolvedor Full Stack, desde fev/2026; Ratoeira Ads, Gestor de Automações, mar a ago/2026; B4, Dev de Produtos IA e Web Services, nov/2024 a jun/2026; Grupo SIFAT, Frontend Developer, jun/2025 a mar/2026; PRODETECH GROUP, Analista de Marketing a CMO, nov/2022 a mai/2024."></picture>
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/feat-1-dark.svg"><img src="./assets/feat-1-light.svg" width="49%" alt="Agentes que executam: tool calling, MCP, memória e guardrails para completar fluxos de negócio."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/feat-2-dark.svg"><img src="./assets/feat-2-light.svg" width="49%" alt="Conhecimento recuperável: documentos, vídeos e transcrições com embeddings e contexto rastreável."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/feat-3-dark.svg"><img src="./assets/feat-3-light.svg" width="49%" alt="Operação automatizada: webhooks, filas e workers ligando CRMs, e-mail e WhatsApp, com auditoria."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/feat-4-dark.svg"><img src="./assets/feat-4-light.svg" width="49%" alt="Produto de ponta a ponta: da descoberta e do UX à API, dados, cloud e observabilidade."></picture>
-</p>
-
-<br>
-
-## Cases selecionados
-
-<p align="center">
-  <a href="https://cv-latest.vercel.app/#cases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tile-1-dark.svg"><img src="./assets/tile-1-light.svg" width="49%" alt="Ratoeira Ads, suporte com IA: WhatsApp com RAG, MCP e tools, tickets e handoff humano."></picture></a>
-  <a href="https://cv-latest.vercel.app/#cases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tile-2-dark.svg"><img src="./assets/tile-2-light.svg" width="49%" alt="Ratoeira Ads, Revenue Ops: Guru, Hotmart e Kiwify num painel, com churn recuperado no WhatsApp."></picture></a>
-  <a href="https://cv-latest.vercel.app/#cases"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tile-3-dark.svg"><img src="./assets/tile-3-light.svg" width="49%" alt="Ujamaatech, atual: ERP, portal do cliente e jornadas educacionais no WhatsApp oficial."></picture></a>
-  <a href="https://cubo.orygae.tech/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tile-4-dark.svg"><img src="./assets/tile-4-light.svg" width="49%" alt="Cubo, produto autoral: finanças com assistente de IA e voz em tempo real."></picture></a>
-</p>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/timeline-dark.svg">
-  <img src="./assets/timeline-light.svg" width="100%" alt="Trajetória: Ujamaatech, Desenvolvedor Full Stack, desde fev/2026; Ratoeira Ads, Gestor de Automações, mar a ago/2026; B4, Dev de Produtos IA e Web Services, nov/2024 a jun/2026; Grupo SIFAT, Frontend Developer, jun/2025 a mar/2026; PRODETECH GROUP, Analista de Marketing a CMO, nov/2022 a mai/2024.">
-</picture>
 
 <details>
 <summary><b>Formação e imersões</b></summary>
@@ -70,27 +55,19 @@ Experiência anterior em produto, design, e-commerce e mídia: Creative Circle (
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-  <img src="./assets/stack-light.svg" width="100%" alt="Stack. IA: OpenAI, tool calling, MCP, RAG, embeddings, Whisper, Realtime API. Backend: Node.js, NestJS, BullMQ, Redis, webhooks, OAuth 2.0, n8n. Frontend: TypeScript, React, Next.js, Tailwind, Vite, Figma. Dados e cloud: PostgreSQL, Supabase, MySQL, Docker, AWS, Google Cloud. Conversacional: WhatsApp Cloud API, Graph API, Botpress, HyperFlow.">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/oss-title-dark.svg"><img src="./assets/oss-title-light.svg" width="100%" alt="Código aberto."></picture>
+
+<p align="center">
+<a href="https://github.com/wagnerpereiradev/script-maker"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-1-dark.svg"><img src="./assets/repo-1-light.svg" width="49%" alt="script-maker: produto web com OpenAI, Prisma e MySQL."></picture></a>
+<a href="https://github.com/wagnerpereiradev/sifat-chatbot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-2-dark.svg"><img src="./assets/repo-2-light.svg" width="49%" alt="sifat-chatbot: assistente integrado ao ERP, com streaming."></picture></a>
+</p>
+<p align="center">
+<a href="https://github.com/wagnerpereiradev/Sarah-Alpha"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-3-dark.svg"><img src="./assets/repo-3-light.svg" width="49%" alt="Sarah-Alpha: assistente virtual e interfaces conversacionais."></picture></a>
+<a href="https://github.com/wagnerpereiradev/cv-latest"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-4-dark.svg"><img src="./assets/repo-4-light.svg" width="49%" alt="cv-latest: meu portfólio e currículo."></picture></a>
+</p>
 
 <br>
 
-## Código público
-
-| Repositório | O que é | Stack |
-| --- | --- | --- |
-| [**script-maker**](https://github.com/wagnerpereiradev/script-maker) · [demo](https://script-maker.vercel.app) | Produto web com OpenAI, Prisma, MySQL, autenticação e visualização de dados | Next.js · OpenAI · Prisma |
-| [**sifat-chatbot**](https://github.com/wagnerpereiradev/sifat-chatbot) | Base pública do assistente integrado ao ERP, com fluxos, estado e respostas em streaming | TypeScript · OpenAI · React Flow |
-| [**Sarah-Alpha**](https://github.com/wagnerpereiradev/Sarah-Alpha) | Assistente virtual e experimento de interfaces conversacionais | JavaScript · Voz · IA |
-| [**cv-latest**](https://github.com/wagnerpereiradev/cv-latest) · [site](https://cv-latest.vercel.app) | Meu portfólio e currículo | Next.js · React · Tailwind |
-
-<br>
-
-<a href="mailto:wagnerpereiradev@gmail.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/cta-dark.svg">
-    <img src="./assets/cta-light.svg" width="100%" alt="Vamos construir algo que realmente opere? Vamos conversar.">
-  </picture>
-</a>
+<div align="center">
+<a href="mailto:wagnerpereiradev@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cta-dark.svg"><img src="./assets/cta-light.svg" width="100%" alt="Vamos construir algo que opere de verdade. Vamos conversar."></picture></a>
+</div>
