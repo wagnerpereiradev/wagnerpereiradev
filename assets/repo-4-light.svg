@@ -8,7 +8,7 @@
 <g fill="none" stroke="#86868B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(592,50) scale(0.9)"><path d="M-6 6 L6 -6"/><path d="M-3 -6 H6 V3"/></g>
 <text x="40.0" y="116.0" font-size="19" font-weight="400" fill="#6E6E73" text-anchor="start">Meu portfólio e currículo,</text>
 <text x="40.0" y="143.0" font-size="19" font-weight="400" fill="#6E6E73" text-anchor="start">o site por trás deste perfil.</text>
-<circle cx="47" cy="192" r="7" fill="#3178C6"/>
+<circle cx="47" cy="192" r="7" fill="#3E44DA"/>
 <text x="64.0" y="198.0" font-size="16" font-weight="500" fill="#86868B" text-anchor="start">Next.js · React · Tailwind</text>
 </g>
 </svg>
