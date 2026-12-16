@@ -166,13 +166,13 @@ def city(total, weeks, t):
 
 # ---------------------------------------------------------------- cobrinha
 def snake(total, weeks, t):
-    W, H = 1000, 232
+    W, H = 1000, 214
     p, cs = 16.4, 12.0
     nweeks = len(weeks)
     gx = (W - (nweeks * p - (p - cs))) / 2
     gy = 72
-    speed, lead = 250.0, 150.0
-    nseg, gap = 9, 12.0
+    speed, lead = 330.0, 170.0
+    nseg, gap = 14, 7.0
 
     def ctr(wi, wd): return (gx + wi * p + cs / 2, gy + wd * p + cs / 2)
 
@@ -218,10 +218,10 @@ def snake(total, weeks, t):
     # a cobrinha
     segs = []
     for s in range(nseg - 1, -1, -1):
-        r = 6.4 - 3.0 * s / (nseg - 1)
+        r = 6.6 - 2.8 * s / (nseg - 1)
         lag = s * gap / speed
         fill = t["a"]
-        op = 1 - 0.45 * s / (nseg - 1)
+        op = 1 - 0.35 * s / (nseg - 1)
         segs.append(f'<circle r="{r:.2f}" cx="0" cy="0" fill="{fill}" opacity="{op:.2f}">'
                     f'<animateMotion path="{path}" dur="{dur:.2f}s" begin="{lag:.3f}s" repeatCount="indefinite" '
                     f'calcMode="paced"/></circle>')
