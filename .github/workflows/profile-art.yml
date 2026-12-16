@@ -5,7 +5,7 @@ on:
     - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
-    branches: [main, readme-identidade]
+    branches: [main]
     paths: ["scripts/profile_art.py", ".github/workflows/profile-art.yml"]
 
 permissions:
