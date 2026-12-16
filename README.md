@@ -68,6 +68,16 @@ Experiência anterior em produto, design, e-commerce e mídia: Creative Circle (
 
 <br>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/activity-title-dark.svg"><img src="./assets/activity-title-light.svg" width="100%" alt="Atividade. Commits do último ano, ao vivo."></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wagnerpereiradev/wagnerpereiradev/output/activity-dark.svg"><img src="https://raw.githubusercontent.com/wagnerpereiradev/wagnerpereiradev/output/activity-light.svg" width="100%" alt="Gráfico das minhas contribuições no GitHub no último ano."></picture>
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wagnerpereiradev/wagnerpereiradev/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/wagnerpereiradev/wagnerpereiradev/output/snake-light.svg" width="100%" alt="Cobrinha percorrendo meu calendário de contribuições do GitHub."></picture>
+
+<br>
+
 <div align="center">
 <a href="mailto:wagnerpereiradev@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cta-dark.svg"><img src="./assets/cta-light.svg" width="100%" alt="Vamos construir algo que opere de verdade. Vamos conversar."></picture></a>
 </div>
